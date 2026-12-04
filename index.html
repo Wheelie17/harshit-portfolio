@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Harshit Tiwari — Product Manager</title>
-<meta name="description" content="Harshit Tiwari, Product Manager. 8+ years shipping SaaS platforms for digital publishing and edtech.">
+<meta name="description" content="Harshit Tiwari, Product Manager. 8+ years building AI-enabled platforms, APIs and data workflows for digital publishing and edtech.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -36,6 +36,7 @@
   ::selection{background:var(--accent); color:var(--paper-raised);}
   a:focus-visible, button:focus-visible{ outline:2px solid var(--accent); outline-offset:3px; }
   .wrap{ max-width:var(--maxw); margin:0 auto; padding:0 28px; }
+  @media(max-width:480px){ .wrap{ padding:0 16px; } }
 
   /* reveal-on-scroll base */
   .reveal{ opacity:0; transform:translateY(16px); transition:opacity .6s ease, transform .6s ease; }
@@ -49,6 +50,9 @@
   .navlinks{ display:flex; align-items:center; gap:22px; font-family:var(--mono); font-size:12.5px; text-transform:uppercase; letter-spacing:0.06em; }
   .navlinks a{ text-decoration:none; color:var(--ink-soft); transition:color .15s; }
   .navlinks a:hover{ color:var(--ink); }
+  .navlinks .opt{ display:none; }
+  @media(min-width:760px){ .navlinks .opt{ display:inline; } }
+  @media(max-width:480px){ .nav-inner{ padding:12px 16px; } .mark .label{ display:none; } .navlinks{ gap:14px; font-size:11.5px; } }
   .btn{ font-family:var(--mono); font-size:12.5px; text-transform:uppercase; letter-spacing:0.06em; background:var(--accent); color:var(--paper-raised) !important; padding:9px 16px; text-decoration:none; display:inline-block; border:1px solid var(--accent); transition:background .15s, color .15s; white-space:nowrap; }
   .btn:hover{ background:var(--ink); border-color:var(--ink); }
   .btn-ghost{ background:transparent; color:var(--ink) !important; border:1px solid var(--ink); }
@@ -70,8 +74,10 @@
   @keyframes pulse{ 0%,100%{opacity:1;} 50%{opacity:.35;} }
 
   h1.name{ font-family:var(--serif); font-weight:500; font-size:clamp(38px, 7vw, 64px); line-height:1.03; margin:0 0 10px; letter-spacing:-0.01em; }
-  .subhead{ font-family:var(--serif); font-style:italic; font-weight:400; font-size:clamp(17px, 2.4vw, 21px); color:var(--ink-soft); margin:0 0 18px; max-width:600px; }
-  .summary{ max-width:580px; font-size:15.5px; color:var(--ink-soft); margin:0 0 22px; }
+  .subhead{ font-family:var(--serif); font-style:italic; font-weight:400; font-size:clamp(17px, 2.4vw, 21px); color:var(--ink-soft); margin:0 0 18px; max-width:640px; }
+  .summary{ max-width:600px; font-size:15.5px; color:var(--ink-soft); margin:0 0 18px; }
+  .focus-chips{ display:flex; flex-wrap:wrap; gap:8px; margin:0 0 24px; }
+  .focus-chips span{ font-family:var(--mono); font-size:11.5px; text-transform:uppercase; letter-spacing:0.04em; padding:5px 11px; border:1px solid var(--accent); color:var(--accent); background:var(--accent-soft); }
   .hero-ctas{ display:flex; flex-wrap:wrap; gap:10px; }
 
   /* count-up ledger */
@@ -79,13 +85,13 @@
   @media(min-width:640px){ .ledger{ grid-template-columns:repeat(4,1fr); } }
   .ledger-item{ padding:20px 20px 20px 0; border-bottom:1px solid var(--rule); border-right:1px solid var(--rule); }
   .ledger-item:nth-child(2n){ border-right:none; }
-  @media(min-width:640px){ .ledger-item{ border-right:1px solid var(--rule) !important; } .ledger-item:last-child{ border-right:none !important; } }
+  @media(min-width:640px){ .ledger-item{ border-right:1px solid var(--rule) !important; } .ledger-item:last-child{ border-right:none !important; } .ledger-item + .ledger-item{ padding-left:20px; } }
   .ledger-num{ font-family:var(--mono); font-size:clamp(24px,3.6vw,32px); font-weight:600; color:var(--ink); display:block; }
   .ledger-label{ font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:0.05em; color:var(--ink-soft); margin-top:4px; display:block; }
 
   /* ---------- MARQUEE ---------- */
   .marquee-wrap{ border-bottom:1px solid var(--rule); background:var(--paper-raised); overflow:hidden; padding:14px 0; }
-  .marquee-track{ display:flex; width:max-content; animation:scroll-left 32s linear infinite; }
+  .marquee-track{ display:flex; width:max-content; animation:scroll-left 40s linear infinite; }
   .marquee-track span{ font-family:var(--mono); font-size:13px; color:var(--ink-soft); padding:0 18px; white-space:nowrap; border-right:1px solid var(--rule); }
   .marquee-track span.hl{ color:var(--accent); font-weight:600; }
   @keyframes scroll-left{ from{ transform:translateX(0);} to{ transform:translateX(-50%);} }
@@ -94,19 +100,55 @@
   /* ---------- SECTION HEADS ---------- */
   section{ padding:60px 0; border-bottom:1px solid var(--rule); }
   section:last-of-type{ border-bottom:none; }
-  .section-head{ display:flex; align-items:baseline; justify-content:space-between; gap:16px; margin-bottom:36px; }
+  .section-head{ display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:8px 16px; margin-bottom:36px; }
   .section-head h2{ font-family:var(--serif); font-weight:500; font-size:clamp(26px,4vw,36px); margin:0; }
   .section-tag{ font-family:var(--mono); font-size:12px; color:var(--ink-soft); text-transform:uppercase; letter-spacing:0.06em; white-space:nowrap; }
+
+  /* ---------- FOCUS AREAS ---------- */
+  .focus-grid{ display:grid; grid-template-columns:1fr; gap:14px; }
+  @media(min-width:640px){ .focus-grid{ grid-template-columns:1fr 1fr; } }
+  .focus-card{ background:var(--paper-raised); border:1px solid var(--rule); border-top:3px solid var(--accent); padding:22px 22px 20px; display:flex; flex-direction:column; }
+  .focus-card.c-gold{ border-top-color:var(--gold); }
+  .focus-card.c-slate{ border-top-color:var(--slate); }
+  .focus-card.c-ink{ border-top-color:var(--ink); }
+  .focus-card .idx{ font-family:var(--mono); font-size:11px; color:var(--ink-soft); letter-spacing:0.06em; }
+  .focus-card h3{ font-family:var(--serif); font-weight:600; font-size:21px; margin:6px 0 8px; }
+  .focus-card p{ font-size:14px; color:var(--ink-soft); margin:0 0 14px; flex:1; }
+  .focus-card .proof{ font-family:var(--mono); font-size:11.5px; color:var(--ink); border-top:1px dashed var(--rule); padding-top:10px; }
+  .focus-card .proof b{ color:var(--accent); font-weight:600; }
+
+  /* ---------- PROJECTS ---------- */
+  .project{ background:var(--paper-raised); border:1px solid var(--rule); padding:28px; margin-bottom:18px; }
+  @media(max-width:480px){ .project{ padding:20px; } }
+  .project-top{ display:flex; flex-wrap:wrap; align-items:center; gap:8px 10px; margin-bottom:10px; }
+  .pill{ font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:0.05em; padding:3px 9px; }
+  .pill.new{ background:var(--gold-soft); color:var(--gold); border:1px solid var(--gold); }
+  .pill.kind{ background:transparent; color:var(--ink-soft); border:1px solid var(--rule); }
+  .project h3{ font-family:var(--serif); font-weight:600; font-size:24px; margin:0 0 4px; }
+  .project .proj-sub{ font-family:var(--mono); font-size:12px; color:var(--ink-soft); margin:0 0 16px; }
+  .project .proj-body{ display:grid; grid-template-columns:1fr; gap:22px; }
+  @media(min-width:720px){ .project .proj-body{ grid-template-columns:1.5fr 1fr; } }
+  .proj-list{ margin:0; padding:0; list-style:none; }
+  .proj-list li{ position:relative; padding-left:18px; font-size:14.5px; margin-bottom:9px; }
+  .proj-list li::before{ content:""; position:absolute; left:0; top:9px; width:7px; height:7px; background:var(--accent); }
+  .flow{ display:flex; flex-direction:column; gap:8px; }
+  .flow-step{ display:flex; align-items:center; gap:10px; background:var(--paper); border:1px solid var(--rule); padding:10px 12px; font-size:13.5px; }
+  .flow-step .n{ font-family:var(--mono); font-size:11px; font-weight:600; color:var(--paper-raised); background:var(--accent); width:22px; height:22px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .flow-step.gold .n{ background:var(--gold); }
+  .flow-step.slate .n{ background:var(--slate); }
+  .big-swap{ display:flex; align-items:baseline; gap:10px; font-family:var(--mono); font-weight:600; }
+  .big-swap .from{ font-size:26px; color:var(--ink-soft); }
+  .big-swap .to{ font-size:26px; color:var(--accent); }
 
   /* ---------- WORK: MISSION CARDS ---------- */
   .job-card{ padding:32px 0; border-top:1px solid var(--rule); }
   .job-card:first-of-type{ border-top:none; padding-top:0; }
   .job-head{ display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:8px 20px; margin-bottom:8px; }
-  .job-titles{ }
   .job-role{ font-family:var(--serif); font-weight:600; font-size:22px; margin:0; }
   .job-company{ font-family:var(--sans); font-weight:500; font-size:14.5px; color:var(--ink-soft); margin:2px 0 0; }
   .job-meta{ text-align:right; font-family:var(--mono); font-size:12px; color:var(--ink-soft); line-height:1.6; }
-  .job-context{ max-width:640px; font-size:14.5px; color:var(--ink-soft); margin:10px 0 22px; }
+  @media(max-width:480px){ .job-meta{ text-align:left; } }
+  .job-context{ max-width:660px; font-size:14.5px; color:var(--ink-soft); margin:10px 0 22px; }
 
   .stat-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:14px; }
   @media(min-width:560px){ .stat-grid{ grid-template-columns:repeat(4,1fr); } }
@@ -132,22 +174,23 @@
   .stat-tile.c-slate .stat-value{ color:var(--slate); }
   .stat-label{ font-family:var(--mono); font-size:10.5px; text-transform:uppercase; letter-spacing:0.03em; color:var(--ink-soft); line-height:1.4; }
 
-  .arrow-up{ width:16px; height:16px; }
-  .arrow-icon{ display:flex; align-items:center; justify-content:center; gap:4px; }
-
   .np-swap{ display:flex; align-items:center; gap:6px; font-family:var(--mono); font-weight:600; font-size:18px; }
   .np-swap .from{ color:var(--ink-soft); text-decoration:line-through; text-decoration-color:var(--rule); }
   .np-swap .to{ color:var(--accent); }
 
   .tag-row{ margin-top:16px; display:flex; flex-wrap:wrap; gap:6px; }
   .tag-row span{ font-family:var(--mono); font-size:11px; color:var(--ink-soft); background:var(--paper); border:1px solid var(--rule); padding:3px 9px; }
+  .tag-row span.hot{ color:var(--accent); background:var(--accent-soft); border-color:var(--accent); }
 
   /* ---------- SKILLS ---------- */
+  .skills-legend{ display:flex; align-items:center; gap:8px; font-family:var(--mono); font-size:11.5px; color:var(--ink-soft); margin:-20px 0 28px; }
+  .skills-legend i{ width:10px; height:10px; background:var(--accent); display:inline-block; }
   .skills-grid{ display:grid; grid-template-columns:1fr; gap:26px; }
   @media(min-width:700px){ .skills-grid{ grid-template-columns:1fr 1fr; } }
   .skill-group h3{ font-family:var(--mono); font-size:12px; text-transform:uppercase; letter-spacing:0.06em; color:var(--ink-soft); margin:0 0 12px; padding-bottom:8px; border-bottom:1px solid var(--rule); }
   .skill-tags{ display:flex; flex-wrap:wrap; gap:8px; }
   .skill-tag{ font-size:13.5px; padding:6px 12px; border:1px solid var(--rule); background:var(--paper-raised); border-radius:20px; }
+  .skill-tag.hot{ border-color:var(--accent); background:var(--accent-soft); color:var(--accent); font-weight:500; }
 
   /* ---------- CREDENTIALS ---------- */
   .cred-grid{ display:grid; grid-template-columns:1fr; gap:32px; }
@@ -160,12 +203,13 @@
 
   /* ---------- FOOTER ---------- */
   footer{ background:var(--ink); color:var(--paper); padding:52px 0 30px; }
-  footer h2{ font-family:var(--serif); font-weight:500; font-size:clamp(28px,5vw,42px); margin:0 0 16px; max-width:520px; }
-  footer p.lead{ color:#B9BCAE; max-width:460px; margin:0 0 30px; font-size:15px; }
+  footer h2{ font-family:var(--serif); font-weight:500; font-size:clamp(28px,5vw,42px); margin:0 0 16px; max-width:560px; }
+  footer p.lead{ color:#B9BCAE; max-width:500px; margin:0 0 30px; font-size:15px; }
   .contact-row{ display:flex; flex-wrap:wrap; gap:12px; margin-bottom:40px; }
+  .contact-row .btn{ white-space:normal; word-break:break-all; }
   footer .btn{ background:#6EE7B0; color:var(--ink) !important; border-color:#6EE7B0; font-weight:500; }
   footer .btn:hover{ background:var(--paper); border-color:var(--paper); }
-  footer .btn-ghost{ border-color:#4A4E42; color:var(--paper) !important; }
+  footer .btn-ghost{ background:transparent; border-color:#4A4E42; color:var(--paper) !important; }
   footer .btn-ghost:hover{ background:#2A2E24; }
   .colophon{ border-top:1px solid #333729; padding-top:20px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; font-family:var(--mono); font-size:11px; color:#8B8E7E; }
 
@@ -182,12 +226,13 @@
 
 <header class="nav">
   <div class="nav-inner">
-    <a href="#top" class="mark"><span class="box">HT</span> Harshit Tiwari</a>
+    <a href="#top" class="mark"><span class="box">HT</span> <span class="label">Harshit Tiwari</span></a>
     <nav class="navlinks">
+      <a href="#focus" class="opt">Focus</a>
+      <a href="#projects">Projects</a>
       <a href="#work">Work</a>
       <a href="#skills">Skills</a>
-      <a href="#credentials">Credentials</a>
-      <a href="#contact">Contact</a>
+      <a href="#contact" class="opt">Contact</a>
       <a href="Harshit_Tiwari_CV.pdf" class="btn nav-cta" download>Download CV</a>
     </nav>
   </div>
@@ -206,30 +251,121 @@
           <h1 class="name">Harshit Tiwari</h1>
         </div>
       </div>
-      <p class="subhead">Product Manager — 8+ years turning publisher and edtech chaos into platforms that ship.</p>
-      <p class="summary">I build and scale SaaS platforms across digital publishing and edtech — API integrations, AI-assisted automation, and features live on 200+ publisher websites. Currently at MPS Limited; previously Simplilearn, Vedantu, and Zolostays.</p>
+      <p class="subhead">Product Manager — 8+ years building AI-enabled platforms, APIs and data workflows that ship.</p>
+      <p class="summary">I build AI-enabled platform products: an MCP-powered API that licenses publisher content to AI tools, AI-assisted content workflows, and analytics across 200+ publisher websites. I've also evaluated LLM output quality for model training, so I know what good AI output looks like from both sides.</p>
+      <div class="focus-chips">
+        <span>AI Product Management</span><span>LLM Evaluation</span><span>Platform &amp; APIs</span><span>Data Automation</span>
+      </div>
       <div class="hero-ctas">
         <a class="btn" href="Harshit_Tiwari_CV.pdf" download>Download CV</a>
-        <a class="btn btn-ghost" href="#contact">Connect</a>
+        <a class="btn btn-ghost" href="#projects">See projects</a>
       </div>
     </section>
   </div>
 
   <div class="ledger reveal wrap" style="padding:0 28px;">
-    <div class="ledger-item"><span class="ledger-num" data-target="8" data-suffix="+">0</span><span class="ledger-label">Years in business and tech</span></div>
+    <div class="ledger-item"><span class="ledger-num" data-target="8" data-suffix="+">0</span><span class="ledger-label">Years in product &amp; tech</span></div>
+    <div class="ledger-item"><span class="ledger-num" data-target="200" data-prefix="$" data-suffix="K">0</span><span class="ledger-label">AI licensing revenue</span></div>
+    <div class="ledger-item"><span class="ledger-num" data-target="3" data-suffix="">0</span><span class="ledger-label">0→1 products shipped</span></div>
     <div class="ledger-item"><span class="ledger-num" data-target="200" data-suffix="+">0</span><span class="ledger-label">Publisher sites live</span></div>
-    <div class="ledger-item"><span class="ledger-num" data-target="200" data-prefix="$" data-suffix="K">0</span><span class="ledger-label">New licensing revenue</span></div>
-    <div class="ledger-item"><span class="ledger-num" data-target="90" data-suffix="%">0</span><span class="ledger-label">Publisher CSAT</span></div>
   </div>
 
   <div class="marquee-wrap" style="margin-top:44px;" aria-hidden="true">
     <div class="marquee-track">
-      <span class="hl">Product Strategy</span><span>Roadmapping</span><span>API Integrations</span><span class="hl">AI Product Management</span><span>Prompt Engineering</span><span>Drupal CMS</span><span class="hl">GA4</span><span>Google Ad Manager</span><span>PRD Writing</span><span class="hl">Agile &amp; Scrum</span><span>SQL</span><span>Python</span>
-      <span class="hl">Product Strategy</span><span>Roadmapping</span><span>API Integrations</span><span class="hl">AI Product Management</span><span>Prompt Engineering</span><span>Drupal CMS</span><span class="hl">GA4</span><span>Google Ad Manager</span><span>PRD Writing</span><span class="hl">Agile &amp; Scrum</span><span>SQL</span><span>Python</span>
+      <span class="hl">AI Product Management</span><span>Model Context Protocol (MCP)</span><span class="hl">LLM Evaluation</span><span>RLHF</span><span class="hl">API Platforms</span><span>Prompt Engineering</span><span class="hl">Power BI</span><span>Power Query</span><span class="hl">GA4</span><span>Google Ad Manager</span><span>PRD Writing</span><span class="hl">Agile &amp; Scrum</span><span>SQL</span><span>Python</span>
+      <span class="hl">AI Product Management</span><span>Model Context Protocol (MCP)</span><span class="hl">LLM Evaluation</span><span>RLHF</span><span class="hl">API Platforms</span><span>Prompt Engineering</span><span class="hl">Power BI</span><span>Power Query</span><span class="hl">GA4</span><span>Google Ad Manager</span><span>PRD Writing</span><span class="hl">Agile &amp; Scrum</span><span>SQL</span><span>Python</span>
     </div>
   </div>
 
   <div class="wrap">
+    <!-- FOCUS AREAS -->
+    <section id="focus">
+      <div class="section-head">
+        <h2>What I bring</h2>
+        <span class="section-tag">Four areas, with proof</span>
+      </div>
+      <div class="focus-grid">
+        <div class="focus-card reveal">
+          <span class="idx">01 / AI &amp; LLM PRODUCTS</span>
+          <h3>AI that earns its place</h3>
+          <p>Finding where AI creates real value, designing prompts and workflows, and judging whether model output is actually good enough to ship.</p>
+          <div class="proof"><b>$200K</b> from an MCP licensing API · <b>−60%</b> manual tagging · LLM output evaluation</div>
+        </div>
+        <div class="focus-card c-slate reveal">
+          <span class="idx">02 / PLATFORM &amp; APIS</span>
+          <h3>Platforms many customers share</h3>
+          <p>Multi-tenant products with API access, configurable pricing and integrations, built so one platform serves dozens of customers well.</p>
+          <div class="proof"><b>44</b> publishers · <b>200+</b> websites · API-key access with per-query pricing</div>
+        </div>
+        <div class="focus-card c-gold reveal">
+          <span class="idx">03 / DATA &amp; AUTOMATION</span>
+          <h3>Manual work, made one click</h3>
+          <p>Turning messy, multi-source processes into automated pipelines and reliable reporting that teams can trust.</p>
+          <div class="proof"><b>6</b> data sources → <b>1</b> refresh · GA4 migration for <b>40+</b> publishers</div>
+        </div>
+        <div class="focus-card c-ink reveal">
+          <span class="idx">04 / DELIVERY &amp; OWNERSHIP</span>
+          <h3>Strategy through release</h3>
+          <p>Roadmaps, PRDs, user stories, UAT and launches, plus real P&amp;L ownership and cross-functional teams of up to 25.</p>
+          <div class="proof"><b>₹50L+/mo</b> P&amp;L owned · <b>3</b> zero-to-one builds · <b>2</b> promotions</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+      <div class="section-head">
+        <h2>Featured projects</h2>
+        <span class="section-tag">AI &amp; automation</span>
+      </div>
+
+      <article class="project reveal">
+        <div class="project-top">
+          <span class="pill new">New · 2026</span>
+          <span class="pill kind">Freelance · 3 months</span>
+        </div>
+        <h3>LLM Output Evaluation for Model Training</h3>
+        <p class="proj-sub">Human evaluation project for a leading AI lab</p>
+        <div class="proj-body">
+          <ul class="proj-list">
+            <li>Reviewed AI-generated slide decks, Excel spreadsheets and written content produced by a large language model</li>
+            <li>Rated each output against defined quality rubrics covering accuracy, structure, completeness and usefulness</li>
+            <li>Wrote clear justifications for each rating, giving feedback that was used to train and improve the model (RLHF)</li>
+            <li>Brought a product manager's eye to judging what a business user would actually accept from an AI tool</li>
+          </ul>
+          <div class="flow" aria-label="Evaluation workflow">
+            <div class="flow-step"><span class="n">1</span>Receive LLM output: deck, sheet or text</div>
+            <div class="flow-step slate"><span class="n">2</span>Assess against quality rubric</div>
+            <div class="flow-step gold"><span class="n">3</span>Rate and justify the score</div>
+            <div class="flow-step"><span class="n">4</span>Feedback flows into model training</div>
+          </div>
+        </div>
+        <div class="tag-row"><span class="hot">LLM Evaluation</span><span class="hot">RLHF</span><span>Rubric-based Rating</span><span>Human-in-the-loop AI</span><span>AI Quality</span></div>
+      </article>
+
+      <article class="project reveal">
+        <div class="project-top">
+          <span class="pill kind">Vedantu · Data automation</span>
+        </div>
+        <h3>Headcount &amp; Allocation Reporting Automation</h3>
+        <p class="proj-sub">From a multi-hour daily manual report to a one-click refresh</p>
+        <div class="proj-body">
+          <ul class="proj-list">
+            <li>Replaced manual downloads, copy-pasting and formula upkeep across 6 source reports (HC, Offer, BL, Pipeline, RAR, ARD)</li>
+            <li>Validated the logic with an Excel XLOOKUP prototype, then rebuilt the full pipeline in Power Query</li>
+            <li>Built rules for deduplication, bench and billable splits, exclusions, capability filters and active allocation windows</li>
+            <li>Fixed date-locale, duplicate and blank-data issues, and matched output against the legacy report</li>
+          </ul>
+          <div>
+            <div class="big-swap"><span class="from">6 sources</span><span>→</span><span class="to">1 click</span></div>
+            <p style="font-size:13.5px; color:var(--ink-soft); margin:10px 0 0;">A multi-hour daily task became a single refresh, with accuracy improved through systematic validation.</p>
+          </div>
+        </div>
+        <div class="tag-row"><span class="hot">Power Query</span><span class="hot">Data Automation</span><span>Excel</span><span>Data Quality</span><span>Stakeholder Requirements</span></div>
+      </article>
+    </section>
+
+    <!-- WORK -->
     <section id="work">
       <div class="section-head">
         <h2>The scoreboard</h2>
@@ -245,8 +381,12 @@
           </div>
           <div class="job-meta">Jan 2023 — Present<br>Noida, India</div>
         </div>
-        <p class="job-context">Own strategy and roadmap for a Drupal-based CMS platform serving 44 publishers — plus an MCP-powered API licensing platform I built end to end.</p>
+        <p class="job-context">Own strategy and roadmap for a multi-tenant Drupal CMS serving 44 publishers. Built an MCP-powered API that licenses publisher content to AI tools with per-query pricing, end to end.</p>
         <div class="stat-grid">
+          <div class="stat-tile c-gold">
+            <span class="stat-value" data-target="200" data-prefix="$" data-suffix="K">$0</span>
+            <span class="stat-label">AI licensing revenue in 3 months</span>
+          </div>
           <div class="stat-tile c-accent">
             <div class="ring-box"><svg viewBox="0 0 100 100"><circle class="ring-track" cx="50" cy="50" r="42"/><circle class="ring-fill" style="--pct:50" cx="50" cy="50" r="42"/></svg><span class="ring-label">50%</span></div>
             <span class="stat-label">Retention lift</span>
@@ -255,16 +395,12 @@
             <div class="ring-box"><svg viewBox="0 0 100 100"><circle class="ring-track" cx="50" cy="50" r="42"/><circle class="ring-fill" style="--pct:90" cx="50" cy="50" r="42"/></svg><span class="ring-label">90%</span></div>
             <span class="stat-label">Publisher CSAT</span>
           </div>
-          <div class="stat-tile c-gold">
-            <span class="stat-value" data-target="200" data-prefix="$" data-suffix="K">$0</span>
-            <span class="stat-label">New licensing revenue</span>
-          </div>
           <div class="stat-tile c-slate">
             <div class="ring-box"><svg viewBox="0 0 100 100"><circle class="ring-track" cx="50" cy="50" r="42"/><circle class="ring-fill" style="--pct:60" cx="50" cy="50" r="42"/></svg><span class="ring-label">-60%</span></div>
-            <span class="stat-label">Manual classification effort</span>
+            <span class="stat-label">Manual tagging via AI workflow</span>
           </div>
         </div>
-        <div class="tag-row"><span>200+ sites</span><span>8 publishers in 3mo</span><span>+43% monetization</span></div>
+        <div class="tag-row"><span class="hot">MCP</span><span class="hot">API Platform</span><span class="hot">AI Workflows</span><span>200+ sites</span><span>8 publishers in 3mo</span><span>+43% monetization</span><span>GA4 · GAM · GTM</span></div>
       </article>
 
       <!-- Simplilearn -->
@@ -287,6 +423,7 @@
             <span class="stat-label">Pricing · Legal · Ops</span>
           </div>
         </div>
+        <div class="tag-row"><span>Go-to-Market</span><span>Cross-functional Launches</span></div>
       </article>
 
       <!-- Vedantu -->
@@ -298,8 +435,8 @@
           </div>
           <div class="job-meta">Oct 2021 — Apr 2022<br>Bengaluru, India</div>
         </div>
-        <p class="job-context">Rebuilt class scheduling from the ground up and shipped JS automation to cut manual coordination.</p>
-        <div class="stat-grid cols-2">
+        <p class="job-context">Rebuilt class scheduling from the ground up, shipped JS automation to cut manual coordination, and automated daily headcount reporting.</p>
+        <div class="stat-grid cols-3">
           <div class="stat-tile c-slate">
             <div class="ring-box"><svg viewBox="0 0 100 100"><circle class="ring-track" cx="50" cy="50" r="42"/><circle class="ring-fill" style="--pct:13" cx="50" cy="50" r="42"/></svg><span class="ring-label">-13%</span></div>
             <span class="stat-label">Class overlap</span>
@@ -308,7 +445,12 @@
             <div class="ring-box"><svg viewBox="0 0 100 100"><circle class="ring-track" cx="50" cy="50" r="42"/><circle class="ring-fill" style="--pct:19" cx="50" cy="50" r="42"/></svg><span class="ring-label">-19%</span></div>
             <span class="stat-label">Cancellations</span>
           </div>
+          <div class="stat-tile c-gold">
+            <span class="stat-value" style="font-size:20px;">6 → 1</span>
+            <span class="stat-label">Report sources automated</span>
+          </div>
         </div>
+        <div class="tag-row"><span class="hot">Power Query</span><span>0→1 Build</span><span>JavaScript Automation</span></div>
       </article>
 
       <!-- Zolostays -->
@@ -320,8 +462,12 @@
           </div>
           <div class="job-meta">Aug 2019 — Oct 2021<br>Bengaluru, India</div>
         </div>
-        <p class="job-context">Led MyFirstXP end to end and scaled a nationwide vendor and property operations network.</p>
+        <p class="job-context">Owned P&amp;L for a 5,000+ bed housing portfolio, led MyFirstXP end to end, and scaled a nationwide vendor and property operations network.</p>
         <div class="stat-grid">
+          <div class="stat-tile c-gold">
+            <span class="stat-value" style="font-size:20px;">₹50L+</span>
+            <span class="stat-label">Monthly revenue P&amp;L owned</span>
+          </div>
           <div class="stat-tile c-accent">
             <span class="stat-value" data-target="50" data-suffix="K+">0K+</span>
             <span class="stat-label">Users on MyFirstXP</span>
@@ -330,16 +476,12 @@
             <span class="stat-value" data-target="800" data-suffix="">0</span>
             <span class="stat-label">Job placements</span>
           </div>
-          <div class="stat-tile c-gold">
-            <span class="stat-value" data-target="70" data-suffix="+">0+</span>
-            <span class="stat-label">Partner vendors</span>
-          </div>
           <div class="stat-tile c-slate">
             <div class="np-swap"><span class="from">−30</span>→<span class="to">+30</span></div>
             <span class="stat-label">NPS in 3 months</span>
           </div>
         </div>
-        <div class="tag-row"><span>8 cities</span><span>450+ properties</span></div>
+        <div class="tag-row"><span class="hot">P&amp;L Ownership</span><span>0→1 Build</span><span>70+ vendors</span><span>8 cities</span><span>450+ properties</span></div>
       </article>
 
       <!-- Accenture -->
@@ -351,7 +493,7 @@
           </div>
           <div class="job-meta">Sep 2014 — Mar 2017<br>Bengaluru, India</div>
         </div>
-        <p class="job-context">Supported California's healthcare enrollment platform and shipped front-end fixes at ticket-queue scale.</p>
+        <p class="job-context">Supported California's healthcare enrollment platform and shipped front-end fixes at ticket-queue scale. Beacon Award recipient.</p>
         <div class="stat-grid cols-3">
           <div class="stat-tile c-slate">
             <span class="stat-value" data-target="2" data-suffix="M">0M</span>
@@ -374,23 +516,16 @@
         <h2>Capabilities</h2>
         <span class="section-tag">Manifest</span>
       </div>
+      <div class="skills-legend"><i></i> Highlighted skills are the ones most in demand for AI and platform PM roles</div>
       <div class="skills-grid">
         <div class="skill-group">
-          <h3>Product</h3>
+          <h3>AI &amp; LLM</h3>
           <div class="skill-tags">
-            <span class="skill-tag">Product Strategy</span>
-            <span class="skill-tag">Product Roadmapping</span>
-            <span class="skill-tag">Product Discovery</span>
-            <span class="skill-tag">API Integrations</span>
-            <span class="skill-tag">Agile &amp; Scrum</span>
-            <span class="skill-tag">PRD Writing</span>
-          </div>
-        </div>
-        <div class="skill-group">
-          <h3>AI Tools &amp; Skills</h3>
-          <div class="skill-tags">
-            <span class="skill-tag">AI Product Management</span>
-            <span class="skill-tag">Prompt Engineering</span>
+            <span class="skill-tag hot">AI Product Management</span>
+            <span class="skill-tag hot">LLM Evaluation</span>
+            <span class="skill-tag hot">RLHF</span>
+            <span class="skill-tag hot">Model Context Protocol (MCP)</span>
+            <span class="skill-tag hot">Prompt Engineering</span>
             <span class="skill-tag">ChatGPT</span>
             <span class="skill-tag">Claude</span>
             <span class="skill-tag">Gamma.ai</span>
@@ -398,25 +533,33 @@
           </div>
         </div>
         <div class="skill-group">
-          <h3>CMS &amp; Platforms</h3>
+          <h3>Product</h3>
           <div class="skill-tags">
-            <span class="skill-tag">Drupal CMS</span>
-            <span class="skill-tag">HighWire Platform</span>
+            <span class="skill-tag hot">API Product Management</span>
+            <span class="skill-tag hot">0→1 Products</span>
+            <span class="skill-tag">Product Strategy</span>
+            <span class="skill-tag">Roadmapping</span>
+            <span class="skill-tag">Product Discovery</span>
+            <span class="skill-tag">P&amp;L Ownership</span>
+            <span class="skill-tag">PRD Writing</span>
+            <span class="skill-tag">Agile &amp; Scrum</span>
           </div>
         </div>
         <div class="skill-group">
-          <h3>Delivery Tools</h3>
+          <h3>Data &amp; Automation</h3>
           <div class="skill-tags">
-            <span class="skill-tag">JIRA</span>
-            <span class="skill-tag">Confluence</span>
-            <span class="skill-tag">Microsoft Office</span>
-            <span class="skill-tag">Figma</span>
+            <span class="skill-tag hot">Power BI</span>
+            <span class="skill-tag hot">Power Query</span>
+            <span class="skill-tag">Power Automate</span>
+            <span class="skill-tag">Excel</span>
+            <span class="skill-tag">SQL</span>
+            <span class="skill-tag">Python</span>
           </div>
         </div>
         <div class="skill-group">
           <h3>Analytics &amp; AdTech</h3>
           <div class="skill-tags">
-            <span class="skill-tag">Google Analytics (GA4)</span>
+            <span class="skill-tag hot">Google Analytics (GA4)</span>
             <span class="skill-tag">Google Ad Manager</span>
             <span class="skill-tag">Google Tag Manager</span>
             <span class="skill-tag">AdButler</span>
@@ -425,10 +568,19 @@
           </div>
         </div>
         <div class="skill-group">
+          <h3>Platforms &amp; Delivery</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">Drupal CMS</span>
+            <span class="skill-tag">HighWire Platform</span>
+            <span class="skill-tag">JIRA</span>
+            <span class="skill-tag">Confluence</span>
+            <span class="skill-tag">Figma</span>
+            <span class="skill-tag">Microsoft Office</span>
+          </div>
+        </div>
+        <div class="skill-group">
           <h3>Languages</h3>
           <div class="skill-tags">
-            <span class="skill-tag">Python</span>
-            <span class="skill-tag">SQL</span>
             <span class="skill-tag">JavaScript</span>
             <span class="skill-tag">HTML</span>
             <span class="skill-tag">CSS</span>
@@ -482,7 +634,7 @@
 <footer id="contact">
   <div class="wrap">
     <h2>Let's talk about your product roadmap.</h2>
-    <p class="lead">Open to Product Manager roles in SaaS, publishing, and AI-enabled platforms. Based in Noida, India — happy to work remote or relocate.</p>
+    <p class="lead">Open to Product Manager, AI PM and Platform PM roles in SaaS, publishing and AI-enabled products. Based in Noida, India. Happy to work remote or relocate.</p>
     <div class="contact-row">
       <a class="btn" href="Harshit_Tiwari_CV.pdf" download>Download full CV</a>
       <a class="btn btn-ghost" href="mailto:harshit.tiwari1712@gmail.com">harshit.tiwari1712@gmail.com</a>
@@ -491,7 +643,7 @@
     </div>
     <div class="colophon">
       <span>© 2026 Harshit Tiwari</span>
-      <span>Compiled July 2026 — build v5.0.2</span>
+      <span>Compiled December 2026 — build v6.0.0</span>
     </div>
   </div>
 </footer>
